@@ -21,7 +21,7 @@ class _NetworkPageState extends State<NetworkPage> {
       final response = await http.get(Uri.parse('https://jsonplaceholder.typicode.com/posts/1'));
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        _response = jsonEncode(data, indent: 2);
+        _response = JsonEncoder.withIndent('  ').convert(data);
         setState(() {
           _status = '请求成功！状态码: ${response.statusCode}';
         });

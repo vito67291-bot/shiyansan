@@ -133,6 +133,55 @@ class LayoutPage extends StatelessWidget {
               ],
             ),
           ),
+
+          const SizedBox(height: 24),
+
+          const Text(
+            '6. Padding 内边距',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            color: Colors.grey[100],
+            padding: const EdgeInsets.all(16),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Container(height: 60, color: Colors.purple),
+            ),
+          ),
+
+          const SizedBox(height: 24),
+
+          const Text(
+            '7. Align 对齐',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            color: Colors.grey[100],
+            padding: const EdgeInsets.all(16),
+            height: 150,
+            child: Align(
+              alignment: Alignment.bottomRight,
+              child: Container(width: 60, height: 60, color: Colors.pink),
+            ),
+          ),
+
+          const SizedBox(height: 24),
+
+          const Text(
+            '8. Center 居中',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            color: Colors.grey[100],
+            padding: const EdgeInsets.all(16),
+            height: 150,
+            child: const Center(
+              child: Text('居中显示'),
+            ),
+          ),
         ],
       ),
     );

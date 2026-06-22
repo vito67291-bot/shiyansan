@@ -106,6 +106,35 @@ class ScrollPage extends StatelessWidget {
               ),
             ),
           ),
+
+          const SizedBox(height: 24),
+
+          const Text(
+            '5. CustomScrollView',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            color: Colors.grey[100],
+            padding: const EdgeInsets.all(16),
+            height: 300,
+            child: CustomScrollView(
+              slivers: [
+                const SliverAppBar(
+                  title: Text('CustomScrollView'),
+                  floating: true,
+                ),
+                SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) => ListTile(
+                      title: Text('SliverList Item ${index + 1}'),
+                    ),
+                    childCount: 15,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

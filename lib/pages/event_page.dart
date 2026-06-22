@@ -10,6 +10,7 @@ class EventPage extends StatefulWidget {
 class _EventPageState extends State<EventPage> {
   String _lastEvent = '等待事件...';
   int _tapCount = 0;
+  String _dragPosition = '未拖拽';
 
   void _handleTap() {
     setState(() {
@@ -30,6 +31,24 @@ class _EventPageState extends State<EventPage> {
     });
   }
 
+  void _handleDragStart() {
+    setState(() {
+      _lastEvent = '拖拽开始';
+    });
+  }
+
+  void _handleDragUpdate(DragUpdateDetails details) {
+    setState(() {
+      _dragPosition = '位置: (${details.localPosition.dx.toStringAsFixed(1)}, ${details.localPosition.dy.toStringAsFixed(1)})';
+    });
+  }
+
+  void _handleDragEnd() {
+    setState(() {
+      _lastEvent = '拖拽结束';
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -46,7 +65,13 @@ class _EventPageState extends State<EventPage> {
           Container(
             color: Colors.green[100],
             padding: const EdgeInsets.all(16),
-            child: Text(_lastEvent, style: const TextStyle(fontSize: 18)),
+            child: Column(
+              children: [
+                Text(_lastEvent, style: const TextStyle(fontSize: 18)),
+                const SizedBox(height: 8),
+                Text(_dragPosition, style: const TextStyle(fontSize: 16)),
+              ],
+            ),
           ),
 
           const SizedBox(height: 24),
@@ -138,7 +163,22 @@ class _EventPageState extends State<EventPage> {
             color: Colors.grey[100],
             padding: const EdgeInsets.all(16),
             height: 200,
-            child: const Center(child: Text('拖拽演示区域')),
+            child: GestureDetector(
+              onPanStart: (_) => _handleDragStart(),
+              onPanUpdate: _handleDragUpdate,
+              onPanEnd: (_) => _handleDragEnd(),
+              child: Container(
+                width: double.infinity,
+                height: 160,
+                color: Colors.purple,
+                child: const Center(
+                  child: Text(
+                    '拖拽此区域',
+                    style: TextStyle(color: Colors.white, fontSize: 20),
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ),

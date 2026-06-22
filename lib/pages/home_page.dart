@@ -67,7 +67,7 @@ class _HomePageState extends State<HomePage> {
                 label: Text('布局组件'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.scrolling),
+                icon: Icon(Icons.list),
                 label: Text('滚动组件'),
               ),
               NavigationRailDestination(

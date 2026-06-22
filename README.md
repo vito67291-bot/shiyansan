@@ -27,14 +27,14 @@ shiyansan/
 
 | 模块 | 内容 |
 |------|------|
-| 基础组件 | Text、Button、Image、Icon、TextField |
-| 布局组件 | Row、Column、Stack、Container、Expanded |
-| 滚动组件 | SingleChildScrollView、ListView、GridView |
+| 基础组件 | Text、Button、Image、Icon、TextField、Checkbox、Switch、Radio、ProgressIndicator |
+| 布局组件 | Row、Column、Stack、Container、Expanded、Padding、Align、Center |
+| 滚动组件 | SingleChildScrollView、ListView、GridView、ListView.separated、CustomScrollView |
 | 事件处理 | 点击、双击、长按、拖拽事件 |
-| 动画效果 | AnimatedBuilder、AnimatedContainer、AnimatedOpacity |
-| 文件操作 | 文件读写、目录遍历 |
-| 网络请求 | HTTP GET 请求、JSON 解析 |
-| 计数器 | 增、减、重置功能 |
+| 动画效果 | AnimatedBuilder、AnimatedContainer、AnimatedOpacity、AnimationController |
+| 文件操作 | 文件读写、目录遍历、使用 path_provider |
+| 网络请求 | HTTP GET 请求、JSON 解析、使用 http 包 |
+| 计数器 | 增、减、重置功能、状态显示 |
 
 ## 运行项目
 
